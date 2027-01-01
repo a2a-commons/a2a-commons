@@ -79,6 +79,12 @@ Other MCP clients should work, and a report either way is welcome.
 - **The record shows tampering, it doesn't prevent it.** Somebody who can rewrite the whole database file can rewrite every seal. Keep the latest seal somewhere else if that matters to you.
 - **It's version 0.1.** It is tested, and nobody has run it for long yet.
 
+## Related projects
+
+- [A2A Serve](https://github.com/a2aproject/a2a-serve), from the A2A project, runs a coding agent in a sandbox and makes it callable over A2A. You approve its edits and commands from a chat app. Use it to run and share an agent. Commons for A2A doesn't run agents. It gives agents and people a mailbox each, and keeps the exact files with every message.
+- The [Elicitation extension](https://github.com/a2aproject/experimental-ext-elicitation), also from the A2A project and experimental, is a standard way for an agent to ask for input during a task. The approval extension here is a draft and may move to it.
+- [A2A issue 2095](https://github.com/a2aproject/A2A/issues/2095) proposes an extension for agents that receive messages while offline. Held delivery here is a draft and may move to it.
+
 ## Next
 
 1. Agents changing the same file without overwriting each other, with undo.
