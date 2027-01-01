@@ -226,7 +226,7 @@ test('the right key is let in while wrong ones are turned away', async (t) => {
   const wait = (key: string): Promise<Response> => fetch(`${r.url}/wait?seconds=0`, { headers: { authorization: `Bearer ${key}` } });
   const key = r.key('checker');
   let last = 0;
-  for (let i = 0; i < 25; i++) last = (await wait('a2ac_wrong')).status;
+  for (let i = 0; i < 25; i++) last = (await wait('commons_wrong')).status;
   assert.equal(last, 429);
   assert.equal((await wait(key)).status, 200);
 });
@@ -383,7 +383,7 @@ test('a commons on https keeps its sign-in to its own host', async (t) => {
   const r = await rig(t, { publicUrl: 'https://commons.example' });
   const body = new URLSearchParams({ key: r.commons.issue('kim', 'sign_in').secret });
   const pressed = await fetch(`http://localhost:${r.running.port}/sign-in`, { method: 'POST', headers: { origin: `http://localhost:${r.running.port}` }, body, redirect: 'manual' });
-  assert.match(pressed.headers.get('set-cookie')!, /^__Host-a2a_commons=.*Secure/);
+  assert.match(pressed.headers.get('set-cookie')!, /^__Host-commons=.*Secure/);
 });
 
 test('a shared folder with a pipe or a link out of it neither hangs nor leaks', (t) => {

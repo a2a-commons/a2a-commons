@@ -1,7 +1,7 @@
 """Ask a person for approval from any A2A agent, with the official Python SDK.
 
     pip install "a2a-sdk[http-server]"
-    export A2A_COMMONS_KEY=...   # from: a2a-commons add agent my-agent
+    export COMMONS_KEY=...   # from: commons-for-a2a add agent my-agent
     python ask_for_approval.py http://localhost:4884/a/maya/ report.md "Send this to the client?"
 """
 
@@ -15,7 +15,7 @@ from a2a.client import ClientConfig, create_client
 from a2a.helpers import get_data_parts, new_raw_part, new_text_part
 from a2a.types import GetTaskRequest, Message, Role, SendMessageConfiguration, SendMessageRequest, TaskState
 
-APPROVAL = "https://github.com/a2a-commons/a2a-commons/tree/main/ext/approval/v0"
+APPROVAL = "https://github.com/commons-for-a2a/commons-for-a2a/tree/main/ext/approval/v0"
 ENDED = {
     TaskState.TASK_STATE_COMPLETED,
     TaskState.TASK_STATE_CANCELED,
@@ -26,7 +26,7 @@ ENDED = {
 
 async def ask(address: str, file: Path, question: str) -> str:
     """Return "approved", "changes", "declined", or how the task ended without an answer."""
-    headers = {"Authorization": f"Bearer {os.environ['A2A_COMMONS_KEY']}"}
+    headers = {"Authorization": f"Bearer {os.environ['COMMONS_KEY']}"}
     async with httpx.AsyncClient(headers=headers, timeout=60) as http:
         client = await create_client(address, ClientConfig(httpx_client=http, streaming=False))
 

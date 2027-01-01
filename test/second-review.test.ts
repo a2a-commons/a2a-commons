@@ -108,7 +108,7 @@ test('a script goes on waiting when the commons is away for a moment', async (t)
 test('the official client finds the card from the address that is printed', async (t) => {
   const r = await rig(t);
   const home = folder(t);
-  const printed = (await run(['add', 'person', 'maya', '--owner'], { A2A_COMMONS_HOME: home })) && (await run(['people'], { A2A_COMMONS_HOME: home })).out;
+  const printed = (await run(['add', 'person', 'maya', '--owner'], { COMMONS_HOME: home })) && (await run(['people'], { COMMONS_HOME: home })).out;
   assert.match(printed, /\/a\/maya\/\n/);
   const factory = new ClientFactory(ClientFactoryOptions.createFrom({ transports: [new JsonRpcTransportFactory()] }, { transports: [new JsonRpcTransportFactory()] }));
   assert.equal((await (await factory.createFromUrl(`${r.url}/a/kim/`)).getAgentCard()).name, 'Kim');
@@ -259,7 +259,7 @@ test('an ended key is told so, even where many wrong ones were tried', async (t)
 
 test('watch says when it was given the wrong address', async (t) => {
   const r = await rig(t);
-  const watched = await run(['watch', `${r.url}/a/checker`, '--run', 'true'], { A2A_COMMONS_KEY: r.key('checker') });
+  const watched = await run(['watch', `${r.url}/a/checker`, '--run', 'true'], { COMMONS_KEY: r.key('checker') });
   assert.equal(watched.code, 1);
   assert.match(watched.out, /There is no commons at/);
 });

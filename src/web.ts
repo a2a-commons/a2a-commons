@@ -29,7 +29,7 @@ export function nonceFor(res: Response, formTo?: string): string {
   return nonce;
 }
 
-const cookieName = (secure: boolean): string => `${secure ? '__Host-' : ''}a2a_commons`;
+const cookieName = (secure: boolean): string => `${secure ? '__Host-' : ''}commons`;
 
 export function personFrom(req: Request, commons: Commons, secure: boolean): { participant: Participant; credentialId: string } | null {
   const name = `${cookieName(secure)}=`;
@@ -83,7 +83,7 @@ export function webPages(options: WebOptions): Router {
   web.get('/icon.svg', (_req, res) => void res.type('image/svg+xml').send(MARK.replace('width="24" height="24"', 'width="512" height="512"')));
   web.get('/manifest.webmanifest', (_req, res) => {
     res.type('application/manifest+json').send(
-      JSON.stringify({ name: 'A2A Commons', short_name: 'Commons', start_url: '/', display: 'standalone', background_color: '#f6f7f5', theme_color: '#12694a', icons: [{ src: '/icon.svg', sizes: 'any', type: 'image/svg+xml' }] }),
+      JSON.stringify({ name: 'Commons for A2A', short_name: 'Commons', start_url: '/', display: 'standalone', background_color: '#f6f7f5', theme_color: '#12694a', icons: [{ src: '/icon.svg', sizes: 'any', type: 'image/svg+xml' }] }),
     );
   });
 

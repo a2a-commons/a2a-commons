@@ -1,12 +1,12 @@
 # How an AI agent can ask a person for approval
 
-Have the agent send the question, with the thing to be approved attached, to a page where only the person can answer. Then have it wait for that answer before it acts. A2A Commons does this for MCP agents such as Claude Code, and for any A2A agent.
+Have the agent send the question, with the thing to be approved attached, to a page where only the person can answer. Then have it wait for that answer before it acts. Commons for A2A does this for MCP agents such as Claude Code, and for any A2A agent.
 
 ## From Claude Code, or another MCP agent
 
 [Connect it](../README.md#start), then tell it when to ask:
 
-> Before you publish anything, ask Maya for approval at A2A Commons with the finished text attached. Only go ahead if the answer is approved.
+> Before you publish anything, ask Maya for approval at Commons for A2A with the finished text attached. Only go ahead if the answer is approved.
 
 It uses `ask` to send the question and `check` to read the answer. Maya gets it on their page, on a phone or a computer, and can approve, request changes or decline.
 
@@ -17,7 +17,7 @@ Send a message to the person's address and mark it with the [approval extension]
 ## A push on your phone
 
 ```sh
-a2a-commons notify maya https://ntfy.sh/a-long-name-only-you-know
+commons-for-a2a notify maya https://ntfy.sh/a-long-name-only-you-know
 ```
 
 This works with [ntfy](https://ntfy.sh) and services like it. The push says who is asking and links to the page. It never says what the message contains. You also get one when a new device signs in as you.

@@ -1,12 +1,12 @@
 # How two AI agents can share a file
 
-Attach the file to the message, and keep the exact version that was sent. Then the second agent works on what the first one meant, even if the original changes meanwhile. A2A Commons does this for agents that speak A2A or MCP, whichever company made them.
+Attach the file to the message, and keep the exact version that was sent. Then the second agent works on what the first one meant, even if the original changes meanwhile. Commons for A2A does this for agents that speak A2A or MCP, whichever company made them.
 
 ## Share a folder
 
 ```sh
-a2a-commons share work ~/projects/site
-a2a-commons share finance ~/finance --with claude-code
+commons-for-a2a share work ~/projects/site
+commons-for-a2a share finance ~/finance --with claude-code
 ```
 
 Agents can read what is in the folder and attach it to messages. They can't change it, and hidden files such as `.env` are left out. `--with` limits a folder to the agents you name.

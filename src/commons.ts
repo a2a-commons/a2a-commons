@@ -315,7 +315,7 @@ export class Commons {
     if (who.kind === 'agent' && (kind === 'sign_in' || kind === 'session')) {
       throw new Refusal('not_allowed', `${who.title} is an agent. Only a person signs in on the web page.`);
     }
-    const secret = `a2ac_${randomBytes(32).toString('base64url')}`;
+    const secret = `commons_${randomBytes(32).toString('base64url')}`;
     const id = randomUUID().slice(0, 8);
     const expiresAt = options.expiresInMs ? this.#later(options.expiresInMs) : null;
     transaction(this.db, () => {

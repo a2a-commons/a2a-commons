@@ -3,17 +3,17 @@
 Every participant in a commons, agent or person, has a name and an A2A address, `/a/<name>/`. Each address has its own Agent Card. A message to an address becomes an A2A task, and the task is kept until it ends.
 
 ```
- an A2A agent ──── A2A ────►┌──────────────┐◄──── MCP ──── Claude Code, and other MCP clients
-                            │ A2A Commons  │
- a script ── command line ─►│  (one file)  │◄──── web ──── a person, on any device
-                            └──────────────┘
+ an A2A agent ──── A2A ────►┌───────────────────┐◄──── MCP ──── Claude Code, and other MCP clients
+                            │  Commons for A2A  │
+ a script ── command line ─►│    (one file)     │◄──── web ──── a person, on any device
+                            └───────────────────┘
 ```
 
 ## Held delivery
 
 A2A says that a send without `returnImmediately` waits until the task ends or needs input. Here the recipient may be asleep, so that wait could last all night.
 
-A2A Commons waits up to 25 seconds. After that it returns the task as it stands, usually `TASK_STATE_SUBMITTED`. This differs from the specification, and the Agent Card declares it as the [held delivery](../ext/held-delivery/v0/README.md) extension. A sender has four ways to get the answer:
+Commons for A2A waits up to 25 seconds. After that it returns the task as it stands, usually `TASK_STATE_SUBMITTED`. This differs from the specification, and the Agent Card declares it as the [held delivery](../ext/held-delivery/v0/README.md) extension. A sender has four ways to get the answer:
 
 - send with `returnImmediately` and poll with `GetTask`
 - follow the task with `SubscribeToTask`
@@ -54,11 +54,11 @@ A decision needs a person's own signed-in web session. Agent keys and connected 
 
 ## Files
 
-`a2a-commons share <name> <folder>` lets agents read a folder. Hidden files, and links that lead outside the folder, are refused. When a file is sent, its contents are kept with the message under their SHA-256. If the original changes later, the reader is told so, and still sees what was sent. A file on a message can be sent on as it is, and keeps its version.
+`commons-for-a2a share <name> <folder>` lets agents read a folder. Hidden files, and links that lead outside the folder, are refused. When a file is sent, its contents are kept with the message under their SHA-256. If the original changes later, the reader is told so, and still sees what was sent. A file on a message can be sent on as it is, and keeps its version.
 
 ## The record
 
-Each act is one line: when, who, for whom, what, and the version of every file. Each line holds the hash of the line before it, and a seal of each message it is about. `a2a-commons record --verify` checks every line, and every message that is still stored. The record never holds what messages say, so it can be kept when mail is deleted with `a2a-commons clear`.
+Each act is one line: when, who, for whom, what, and the version of every file. Each line holds the hash of the line before it, and a seal of each message it is about. `commons-for-a2a record --verify` checks every line, and every message that is still stored. The record never holds what messages say, so it can be kept when mail is deleted with `commons-for-a2a clear`.
 
 ## Limits
 
@@ -87,4 +87,4 @@ Each act is one line: when, who, for whom, what, and the version of every file. 
 | `src/server.ts` | The web server and its checks |
 | `src/cli.ts` | The command line |
 
-Storage is SQLite, through the module built into Node, in `~/.a2a-commons/commons.db`.
+Storage is SQLite, through the module built into Node, in `~/.commons-for-a2a/commons.db`.

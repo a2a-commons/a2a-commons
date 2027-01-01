@@ -17,7 +17,7 @@ import { serve } from './server.ts';
 const PORT = 4884;
 const SIGN_IN_MS = 15 * 60 * 1000;
 
-const HELP = `a2a-commons ${VERSION}
+const HELP = `commons-for-a2a ${VERSION}
 Communication and context sharing for the A2A protocol.
 
 Run it
@@ -46,12 +46,12 @@ What happened
   clear --older-than <days>           delete finished messages and their files
   backup <file>                       copy the whole database to a new file
 
-From an agent's machine, with its key in A2A_COMMONS_KEY
+From an agent's machine, with its key in COMMONS_KEY
   watch <commons address> --run "<command>"     run your command when mail arrives
   send <A2A address> "<text>" [--file path]… [--ask] [--wait]
         with --wait, it ends with 0 only if it was answered, or with --ask, approved
 
-Everything is kept in ~/.a2a-commons. Set A2A_COMMONS_HOME to use another folder.
+Everything is kept in ~/.commons-for-a2a. Set COMMONS_HOME to use another folder.
 `;
 
 const say = (line = ''): void => void process.stdout.write(`${line}\n`);
@@ -78,7 +78,7 @@ const need = (value: string | undefined, what: string): string => {
   return value;
 };
 
-const home = (): string => process.env['A2A_COMMONS_HOME'] ?? join(homedir(), '.a2a-commons');
+const home = (): string => process.env['COMMONS_HOME'] ?? join(homedir(), '.commons-for-a2a');
 const log = (line: string): void => void process.stderr.write(`${new Date().toISOString()} ${line}\n`);
 const pauseFor = (ms: number): Promise<void> => new Promise((done) => setTimeout(done, ms));
 const open = (storageMb?: number): Commons => new Commons({ path: join(home(), 'commons.db'), log, ...(storageMb ? { storagePerParticipant: storageMb * 1024 * 1024 } : {}) });
@@ -100,7 +100,7 @@ function howToConnect(commons: Commons, who: Participant, key: string): void {
   say(`  ${key}`);
   say();
   say('Connect Claude Code:');
-  say(`  claude mcp add --transport http a2a-commons ${address}/mcp --header "Authorization: Bearer ${key}"`);
+  say(`  claude mcp add --transport http commons-for-a2a ${address}/mcp --header "Authorization: Bearer ${key}"`);
   say('Connect anything else that speaks MCP:');
   say(`  ${address}/mcp, with the key as a bearer token`);
   say('Other agents reach it over A2A at:');
@@ -127,11 +127,11 @@ async function start(values: ReturnType<typeof read>['values']): Promise<void> {
     ...(publicUrl ? { publicUrl } : {}),
   }).catch((error: NodeJS.ErrnoException) => {
     commons.close();
-    if (error.code === 'EADDRINUSE') throw new Usage('That port is in use. Is a2a-commons already running? Use --port for another one.');
+    if (error.code === 'EADDRINUSE') throw new Usage('That port is in use. Is commons-for-a2a already running? Use --port for another one.');
     throw error;
   });
   commons.setSetting('public_url', running.url);
-  say(`A2A Commons is running at ${running.url}`);
+  say(`Commons for A2A is running at ${running.url}`);
   const owner = commons.participants().find((p) => p.isOwner)!;
   if (first) {
     say();
@@ -164,7 +164,7 @@ async function start(values: ReturnType<typeof read>['values']): Promise<void> {
 }
 
 async function watch(address: string, command: string): Promise<void> {
-  const key = need(process.env['A2A_COMMONS_KEY'], "A2A_COMMONS_KEY, the agent's key,");
+  const key = need(process.env['COMMONS_KEY'], "COMMONS_KEY, the agent's key,");
   const base = address.replace(/\/+$/, '');
   const seen = new Set<string>();
   let pause = 1000;
@@ -231,7 +231,7 @@ async function send(address: string, text: string, options: { files: string[]; a
 }
 
 async function sendTo(address: string, text: string, options: { files: string[]; ask: boolean; wait: boolean }): Promise<void> {
-  const key = process.env['A2A_COMMONS_KEY'];
+  const key = process.env['COMMONS_KEY'];
   if (!URL.canParse(address)) throw new Usage(`"${address}" is not an address. It looks like http://localhost:${PORT}/a/claude-code/.`);
   const { origin } = new URL(address);
   const signed: typeof fetch = (input, init) => {

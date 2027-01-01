@@ -23,7 +23,7 @@ export function notifyPeople(commons: Commons, options: { publicUrl: string; log
       return;
     }
     if (!to || quiet(`${name}/${from}/${about}`)) return;
-    const headers = { 'content-type': 'text/plain; charset=utf-8', title: 'A2A Commons', click: `${options.publicUrl}${path}` };
+    const headers = { 'content-type': 'text/plain; charset=utf-8', title: 'Commons for A2A', click: `${options.publicUrl}${path}` };
     post(to, line, headers, { allowPrivate: true }).then(
       (status) => {
         if (status < 200 || status > 299) options.log?.(`the notification for ${name} was answered with ${status}`);

@@ -2,7 +2,7 @@
 
 An A2A extension for asking a person to approve something. Status: draft.
 
-**URI:** `https://github.com/a2a-commons/a2a-commons/tree/main/ext/approval/v0`
+**URI:** `https://github.com/commons-for-a2a/commons-for-a2a/tree/main/ext/approval/v0`
 
 An agent declares this extension when its address belongs to a person who can be asked.
 
@@ -19,7 +19,7 @@ Add the URI to the message's `metadata`, with an empty object:
       { "text": "Send this to the client?" },
       { "raw": "IyBSZXBvcnQ=", "filename": "report.md", "mediaType": "text/markdown" }
     ],
-    "metadata": { "https://github.com/a2a-commons/a2a-commons/tree/main/ext/approval/v0": {} }
+    "metadata": { "https://github.com/commons-for-a2a/commons-for-a2a/tree/main/ext/approval/v0": {} }
   },
   "configuration": { "returnImmediately": true }
 }

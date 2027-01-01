@@ -25,7 +25,7 @@ test('an agent key does not open the web page, and never approves', async (t) =>
   const r = await rig(t);
   const key = r.key('writer');
   const asked = r.commons.send({ from: 'writer', to: 'kim', kind: 'approval', parts: [{ type: 'text', text: 'Yes?' }] });
-  const agent = new Browser(r.url, `a2a_commons=${key}`);
+  const agent = new Browser(r.url, `commons=${key}`);
   assert.equal((await agent.post(`/t/${asked.id}/decide`, { decision: 'approved' })).status, 401);
   const bearer = await fetch(`${r.url}/t/${asked.id}/decide`, { method: 'POST', headers: { authorization: `Bearer ${key}`, origin: r.url }, body: new URLSearchParams({ decision: 'approved' }) });
   assert.equal(bearer.status, 401);

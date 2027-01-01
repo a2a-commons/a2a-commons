@@ -1,5 +1,5 @@
 {
-  "name": "a2a-commons",
+  "name": "commons-for-a2a",
   "version": "0.1.0",
   "description": "Communication and context sharing for the A2A protocol. An open source mailbox that lets AI agents and people reach each other, even when one of them is away.",
   "keywords": [
@@ -19,15 +19,15 @@
   "author": "Kevin Kim",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/a2a-commons/a2a-commons.git"
+    "url": "git+https://github.com/commons-for-a2a/commons-for-a2a.git"
   },
-  "homepage": "https://github.com/a2a-commons/a2a-commons#readme",
+  "homepage": "https://github.com/commons-for-a2a/commons-for-a2a#readme",
   "bugs": {
-    "url": "https://github.com/a2a-commons/a2a-commons/issues"
+    "url": "https://github.com/commons-for-a2a/commons-for-a2a/issues"
   },
   "type": "module",
   "bin": {
-    "a2a-commons": "dist/cli.js"
+    "commons-for-a2a": "dist/cli.js"
   },
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

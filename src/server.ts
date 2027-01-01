@@ -139,7 +139,7 @@ export async function serve(options: ServeOptions): Promise<Running> {
     (req as Signed).commonsKey = found.credentialId;
     next();
   };
-  const bearer = signIn(['key', 'oauth_access'], 'Bearer realm="a2a-commons"');
+  const bearer = signIn(['key', 'oauth_access'], 'Bearer realm="commons-for-a2a"');
   const json = express.json({ limit: '20mb', type: ['application/json', 'application/a2a+json'] });
 
   const reachable = (still: boolean) => (req: Request, res: Response, next: NextFunction): void => {
@@ -203,12 +203,12 @@ export async function serve(options: ServeOptions): Promise<Running> {
   });
 
   let oauth: SignIn | null = null;
-  let challenge = 'Bearer realm="a2a-commons"';
+  let challenge = 'Bearer realm="commons-for-a2a"';
   if (secure || home.hostname === 'localhost' || home.hostname === '127.0.0.1') {
     oauth = new SignIn(commons, { resource: `${publicUrl}/mcp`, show: connectPage(commons, secure), log });
-    challenge = `Bearer realm="a2a-commons", resource_metadata="${publicUrl}/.well-known/oauth-protected-resource/mcp"`;
+    challenge = `Bearer realm="commons-for-a2a", resource_metadata="${publicUrl}/.well-known/oauth-protected-resource/mcp"`;
     app.use('/authorize', connectGate(commons, secure));
-    app.use(mcpAuthRouter({ provider: oauth, issuerUrl: home, resourceServerUrl: new URL(`${publicUrl}/mcp`), resourceName: 'A2A Commons' }));
+    app.use(mcpAuthRouter({ provider: oauth, issuerUrl: home, resourceServerUrl: new URL(`${publicUrl}/mcp`), resourceName: 'Commons for A2A' }));
   }
   app.post('/mcp', signIn(['key', 'oauth_access'], challenge), json, async (req, res) => {
     if (Array.isArray(req.body)) {

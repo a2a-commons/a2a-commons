@@ -11,12 +11,12 @@ const NODE = ['--experimental-strip-types', '--no-warnings', CLI];
 function shell(home: string) {
   return (args: string[], env: Record<string, string> = {}): Promise<{ code: number; out: string; err: string }> =>
     new Promise((done) => {
-      execFile(process.execPath, [...NODE, ...args], { env: { ...process.env, A2A_COMMONS_HOME: home, ...env } }, (error, out, err) => done({ code: error ? Number(error.code) : 0, out, err }));
+      execFile(process.execPath, [...NODE, ...args], { env: { ...process.env, COMMONS_HOME: home, ...env } }, (error, out, err) => done({ code: error ? Number(error.code) : 0, out, err }));
     });
 }
 
 async function started(t: TestContext, home: string): Promise<string> {
-  const child = spawn(process.execPath, [...NODE, 'start', '--port', '0', '--name', 'Kim Lee'], { env: { ...process.env, A2A_COMMONS_HOME: home } });
+  const child = spawn(process.execPath, [...NODE, 'start', '--port', '0', '--name', 'Kim Lee'], { env: { ...process.env, COMMONS_HOME: home } });
   const ended = new Promise((done) => child.once('close', done));
   t.after(async () => {
     child.kill();
@@ -37,18 +37,18 @@ test('from nothing to an answered message, by command line alone', async (t) => 
   const run = shell(home);
   const first = await started(t, home);
   const url = /running at (\S+)/.exec(first)![1]!;
-  assert.match(first, /sign-in\?key=a2ac_/);
+  assert.match(first, /sign-in\?key=commons_/);
 
   const writer = (await run(['add', 'agent', 'writer'])).out;
   assert.match(writer, /acting for kim-lee/);
-  const key = /(a2ac_\S+)/.exec(writer)![1]!;
-  const checkerKey = /(a2ac_\S+)/.exec((await run(['add', 'agent', 'checker', '--title', 'Checker'])).out)![1]!;
+  const key = /(commons_\S+)/.exec(writer)![1]!;
+  const checkerKey = /(commons_\S+)/.exec((await run(['add', 'agent', 'checker', '--title', 'Checker'])).out)![1]!;
 
   const marker = join(home, 'ran');
-  const watcher = spawn(process.execPath, [...NODE, 'watch', url, '--run', `echo x >> '${marker}'`], { env: { ...process.env, A2A_COMMONS_KEY: checkerKey } });
+  const watcher = spawn(process.execPath, [...NODE, 'watch', url, '--run', `echo x >> '${marker}'`], { env: { ...process.env, COMMONS_KEY: checkerKey } });
   t.after(() => watcher.kill());
 
-  const sent = await run(['send', `${url}/a/checker`, 'Look at this', '--file', CLI], { A2A_COMMONS_KEY: key });
+  const sent = await run(['send', `${url}/a/checker`, 'Look at this', '--file', CLI], { COMMONS_KEY: key });
   assert.equal(sent.code, 0, sent.err);
   const until = Date.now() + 8000;
   while (!existsSync(marker) && Date.now() < until) await new Promise((done) => setTimeout(done, 50));
@@ -59,10 +59,10 @@ test('from nothing to an answered message, by command line alone', async (t) => 
   assert.match(record.out, /writer for kim-lee  sent/);
   assert.match((await run(['record', '--verify'])).out, /All \d+ lines and 1 message check out/);
   const keys = await run(['keys']);
-  assert.ok(!keys.out.includes('a2ac_'));
+  assert.ok(!keys.out.includes('commons_'));
   const id = /^(\S+)  writer/m.exec(keys.out)![1]!;
   await run(['revoke', id]);
-  assert.notEqual((await run(['send', `${url}/a/checker`, 'again'], { A2A_COMMONS_KEY: key })).code, 0);
+  assert.notEqual((await run(['send', `${url}/a/checker`, 'again'], { COMMONS_KEY: key })).code, 0);
 });
 
 test('mistakes are answered in a sentence', async (t) => {

@@ -2,13 +2,13 @@
 
 An A2A extension that says who a task is from, for whom, and which version of each file it carries. Status: draft.
 
-**URI:** `https://github.com/a2a-commons/a2a-commons/tree/main/ext/attribution/v0`
+**URI:** `https://github.com/commons-for-a2a/commons-for-a2a/tree/main/ext/attribution/v0`
 
 ## On a task
 
 ```json
 "metadata": {
-  "https://github.com/a2a-commons/a2a-commons/tree/main/ext/attribution/v0": {
+  "https://github.com/commons-for-a2a/commons-for-a2a/tree/main/ext/attribution/v0": {
     "from": "claude-code",
     "onBehalfOf": "maya",
     "to": "jon"
@@ -22,7 +22,7 @@ An A2A extension that says who a task is from, for whom, and which version of ea
 
 ```json
 "metadata": {
-  "https://github.com/a2a-commons/a2a-commons/tree/main/ext/attribution/v0": {
+  "https://github.com/commons-for-a2a/commons-for-a2a/tree/main/ext/attribution/v0": {
     "sha256": "7d56a2736e6b…",
     "size": 276
   }

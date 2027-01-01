@@ -80,9 +80,9 @@ export function page(options: PageOptions, body: Html): string {
   const link = (href: string, text: string, here: boolean): Html => html`<a href="${href}"${here ? new Html(' aria-current="page"') : ''}>${text}</a>`;
   const who = options.signedIn;
   return `<!doctype html>${
-    html`<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${options.title} · A2A Commons</title>
+    html`<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${options.title} · Commons for A2A</title>
 <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg" type="image/svg+xml"><meta name="robots" content="noindex"><style nonce="${options.nonce}">${new Html(CSS)}</style></head>
-<body${options.at === undefined ? '' : new Html(` data-at="${options.at}"`)}><header><div><a class="home" href="/">${new Html(MARK)}A2A Commons</a>${
+<body${options.at === undefined ? '' : new Html(` data-at="${options.at}"`)}><header><div><a class="home" href="/">${new Html(MARK)}Commons for A2A</a>${
       who ? html`${link('/', 'Mail', options.here === 'mail')}${link('/new', 'New', options.here === 'new')}${who.isOwner ? link('/record', 'Record', options.here === 'record') : ''}` : ''
     }</div></header><main>${body}</main><script nonce="${options.nonce}">${new Html(`${ONCE}${TIMES}${options.at === undefined ? '' : `;${LIVE}`}`)}</script></body></html>`.source
   }`;

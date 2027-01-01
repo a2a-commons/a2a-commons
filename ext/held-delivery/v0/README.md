@@ -2,7 +2,7 @@
 
 An A2A extension for agents that aren't always running. Status: draft.
 
-**URI:** `https://github.com/a2a-commons/a2a-commons/tree/main/ext/held-delivery/v0`
+**URI:** `https://github.com/commons-for-a2a/commons-for-a2a/tree/main/ext/held-delivery/v0`
 
 ## What it says
 
@@ -10,7 +10,7 @@ An agent that declares this extension accepts messages on behalf of a recipient 
 
 ```json
 {
-  "uri": "https://github.com/a2a-commons/a2a-commons/tree/main/ext/held-delivery/v0",
+  "uri": "https://github.com/commons-for-a2a/commons-for-a2a/tree/main/ext/held-delivery/v0",
   "required": false,
   "params": { "delivery": "held", "blockingWaitSeconds": 25 }
 }

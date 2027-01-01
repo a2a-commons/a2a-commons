@@ -13,4 +13,4 @@ body:
   - type: input
     attributes:
       label: Versions
-      description: "From `a2a-commons --version` and `node --version`, and the agent or client you used"
+      description: "From `commons-for-a2a --version` and `node --version`, and the agent or client you used"

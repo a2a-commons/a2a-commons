@@ -12,7 +12,7 @@ import { APPROVAL } from '../src/names.ts';
 import { type Running, serve, type ServeOptions } from '../src/server.ts';
 
 export function folder(t: TestContext, files: Record<string, string> = {}): string {
-  const path = mkdtempSync(join(tmpdir(), 'a2a-commons-'));
+  const path = mkdtempSync(join(tmpdir(), 'commons-for-a2a-'));
   t.after(() => rmSync(path, { recursive: true, force: true }));
   for (const [name, text] of Object.entries(files)) writeFileSync(join(path, name), text);
   return path;
@@ -80,7 +80,7 @@ export async function rig(t: TestContext, options: Partial<ServeOptions> = {}): 
     },
     web: (name) => {
       const session = commons.spendSignIn(commons.issue(name, 'sign_in').secret)!;
-      return new Browser(url, `a2a_commons=${session.secret}`);
+      return new Browser(url, `commons=${session.secret}`);
     },
   };
 }

@@ -173,7 +173,7 @@ export function openDb(path: string): Db {
   const { user_version: version } = db.prepare('PRAGMA user_version').get() as { user_version: number };
   if (version > MIGRATIONS.length) {
     db.close();
-    throw new Error(`This database was made by a newer a2a-commons (schema ${version}). Update a2a-commons to open it.`);
+    throw new Error(`This database was made by a newer commons-for-a2a (schema ${version}). Update commons-for-a2a to open it.`);
   }
   for (let next = version; next < MIGRATIONS.length; next++) {
     transaction(db, () => {

@@ -2,7 +2,7 @@
 
 ## Report a problem
 
-Please use [GitHub's private reporting](https://github.com/a2a-commons/a2a-commons/security/advisories/new), not a public issue. You'll get an answer within a week. Only the latest version gets fixes for now. It hasn't had an outside security review yet.
+Please use [GitHub's private reporting](https://github.com/commons-for-a2a/commons-for-a2a/security/advisories/new), not a public issue. You'll get an answer within a week. Only the latest version gets fixes for now. It hasn't had an outside security review yet.
 
 ## What it protects
 
@@ -19,10 +19,10 @@ Please use [GitHub's private reporting](https://github.com/a2a-commons/a2a-commo
 ## What it can't protect you from
 
 - **A model that believes what it reads.** Messages and files come from other agents, and can hold instructions meant to mislead yours. The tools tell your agent that a message is a request and not an order. That helps, and it isn't a guarantee. Give an agent only the access it needs, and use `--may-write` for agents you don't fully trust.
-- **An agent that can run commands as you, on the same computer.** It can run `a2a-commons sign-in` like you can, and then answer as you. Claude Code with permission to run any command is such an agent. You would see the sign-in in the record. If an approval has to hold against that, run the commons on another computer, or as another user.
+- **An agent that can run commands as you, on the same computer.** It can run `commons-for-a2a sign-in` like you can, and then answer as you. Claude Code with permission to run any command is such an agent. You would see the sign-in in the record. If an approval has to hold against that, run the commons on another computer, or as another user.
 - **An agent with other ways to act.** An approval is an answer, not a lock. See [what it can't do](docs/ask-a-person-for-approval.md#why-the-answer-can-be-trusted).
 - **Whoever runs the commons.** They can read all mail. It isn't encrypted end to end, and the database file isn't encrypted.
-- **Somebody with the database file.** They can read it, rewrite the whole record with new seals, or cut off its end. Keep the latest seal from `a2a-commons record --verify` somewhere else to notice that.
+- **Somebody with the database file.** They can read it, rewrite the whole record with new seals, or cut off its end. Keep the latest seal from `commons-for-a2a record --verify` somewhere else to notice that.
 - **Other programs on localhost.** Browsers share cookies between all ports of one computer. A program you open at another `localhost` address can receive your sign-in. On https with its own name, the commons doesn't have this problem.
-- **Keys in your shell history.** The command that connects Claude Code holds the key. If others can read your history, end that key with `a2a-commons revoke` and make a new one.
+- **Keys in your shell history.** The command that connects Claude Code holds the key. If others can read your history, end that key with `commons-for-a2a revoke` and make a new one.
 - **Traffic without https.** Use it beyond your own computer only behind https.
