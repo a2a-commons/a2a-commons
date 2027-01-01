@@ -1,0 +1,15 @@
+services:
+  commons:
+    build: ..
+    command: ["start", "--host", "0.0.0.0", "--public-url", "https://commons.example.com", "--proxies", "1", "--name", "Your name"]
+    volumes: ["data:/data"]
+    restart: unless-stopped
+  caddy:
+    image: caddy:2
+    command: ["caddy", "reverse-proxy", "--from", "commons.example.com", "--to", "commons:4884"]
+    ports: ["80:80", "443:443"]
+    volumes: ["certificates:/data"]
+    restart: unless-stopped
+volumes:
+  data:
+  certificates:

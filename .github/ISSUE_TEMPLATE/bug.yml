@@ -1,0 +1,16 @@
+name: Something doesn't work
+description: A bug, or an agent that can't connect
+body:
+  - type: textarea
+    attributes:
+      label: What happened, and what did you expect?
+      description: Leave out keys, sign-in links and anything private.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: How can it be repeated?
+  - type: input
+    attributes:
+      label: Versions
+      description: "From `a2a-commons --version` and `node --version`, and the agent or client you used"
