@@ -14,8 +14,8 @@ jobs:
         os: [ubuntu-latest, macos-latest]
         node: [22, 24]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
           cache: npm
@@ -27,8 +27,8 @@ jobs:
   oldest-node:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22.13.0
           cache: npm
@@ -39,12 +39,12 @@ jobs:
   compliance:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.14'
       - run: npm ci
@@ -56,9 +56,34 @@ jobs:
   docker:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: docker build -t a2a-commons .
       - run: |
           docker run -d --name commons -p 4884:4884 a2a-commons
           for i in $(seq 20); do curl -fs localhost:4884/healthz && exit 0; sleep 1; done
           docker logs commons; exit 1
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: sed -i 's/commons\.example\.com/localhost/g' deploy/compose.yaml
+      - run: docker compose up -d --build --quiet-pull
+        working-directory: deploy
+      - name: It answers over https and gives a sign-in link
+        working-directory: deploy
+        run: |
+          for i in $(seq 40); do curl -fsk https://localhost/healthz && break; sleep 1; done
+          docker compose logs commons | grep 'https://localhost/sign-in?key='
+      - name: An agent can be added and connects
+        working-directory: deploy
+        run: |
+          key=$(docker compose exec -T commons a2a-commons add agent claude-code | grep -oE 'a2ac_[A-Za-z0-9_-]+' | head -1)
+          curl -fsk https://localhost/wait -H "Authorization: Bearer $key"
+          curl -fsk https://localhost/a/claude-code/.well-known/agent-card.json | grep -q 'https://localhost/a/claude-code'
+      - name: The container says it is healthy, and mail is kept over a restart
+        working-directory: deploy
+        run: |
+          docker compose restart commons
+          docker compose exec -T commons a2a-commons people | grep claude-code
+          for i in $(seq 45); do docker compose ps commons | grep -q '(healthy)' && exit 0; sleep 1; done
+          docker compose ps; docker compose logs commons; exit 1
